@@ -10,7 +10,6 @@ from django.shortcuts import redirect
 from django.views.generic import TemplateView, FormView
 
 from .forms import IdiomPosAdminForm
-from .serializers import NounSerializer, VerbSerializer, OtherSerializer
 from .models import (
     Word,
     Idiom,
@@ -59,6 +58,113 @@ wordforms = {
     ),
 }
 
+export_grammems = {pos: tuple(g.lower() for g in forms) for pos, forms in wordforms.items()}
+
+export_sheet_names = {'n': 'nouns', 'v': 'verbs', 'other': 'other'}
+
+# колонки экспорта в том порядке, в котором они идут в файле
+export_columns = {
+    'v': (
+        'entry_cyr',
+        'entry_lat',
+        'link_cyr',
+        'infinitive_ipfv_cyr',
+        'infinitive_ipfv_lat',
+        'pret_pfv_cyr',
+        'pret_ipfv_cyr',
+        'pret_pfv_lat',
+        'pret_ipfv_lat',
+        'cvb_ipfv_cyr',
+        'cvb_ipfv_lat',
+        'imp_pfv',
+        'imp_ipfv',
+        'proh',
+        'stem_pfv',
+        'stem_ipfv',
+        'meaning_rus',
+        'meaning_eng',
+        'gloss',
+        'polysemy',
+        'structure',
+        'morpheme_1',
+        'morpheme_2',
+        'morpheme_3',
+        'morpheme_4',
+        'morpheme_5',
+        'origin',
+        'word_class',
+        'syntactic_class',
+        'case_frame',
+        'irregularities',
+        'source',
+        'sound',
+        'comments',
+    ),
+    'n': (
+        'entry_cyr',
+        'entry_lat',
+        'link_cyr',
+        'abs_pl_cyr',
+        'abs_pl_lat',
+        'erg_sg_lat',
+        'gen_sg_lat',
+        'dat_sg_lat',
+        'loc_sg_lat',
+        'meaning_rus',
+        'meaning_eng',
+        'gloss',
+        'polysemy',
+        'structure',
+        'morpheme_1',
+        'morpheme_2',
+        'morpheme_3',
+        'morpheme_4',
+        'morpheme_5',
+        'origin',
+        'word_class',
+        'gender',
+        'irregularities',
+        'source',
+        'sound',
+        'comments',
+    ),
+    'other': (
+        'entry_cyr',
+        'entry_lat',
+        'link_cyr',
+        'meaning_rus',
+        'meaning_eng',
+        'gloss',
+        'polysemy',
+        'structure',
+        'morpheme_1',
+        'morpheme_2',
+        'morpheme_3',
+        'morpheme_4',
+        'morpheme_5',
+        'origin',
+        'word_class',
+        'case_frame',
+        'irregularities',
+        'source',
+        'sound',
+        'comments',
+    ),
+}
+
+# колонки-справочники: имя колонки -> lookup для values()
+export_fk_lookups = {
+    'polysemy': 'polysemy__polysemy',
+    'structure': 'structure__structure',
+    'origin': 'origin__origin',
+    'word_class': 'pos__pos',
+    'syntactic_class': 'syntactic_class__syntactic_class',
+    'gender': 'gender__gender',
+    'irregularities': 'irregularities__irregularity',
+    'case_frame': 'case_frame__case_frame',
+    'source': 'source__source',
+}
+
 
 class DeleteDictionaryView(FormView):
     template_name = 'admin/delete_dict.html'
@@ -101,58 +207,50 @@ class ExportDictionaryView(FormView):
 
     def post(self, request, *args, **kwargs):
         form = self.get_form()
-        if form.is_valid():
-            idiom = form.cleaned_data.get('idiom')
-            pos = form.cleaned_data.get('pos')
-            if idiom:
-                idioms = Idiom.objects.filter(idiom=idiom)
-            else:
-                idioms = Idiom.objects.all()
-            if pos:
-                if pos == 'other':
-                    poss = PartOfSpeech.objects.exclude(pos__in=['v', 'n'])
-                else:
-                    poss = PartOfSpeech.objects.filter(pos=pos)
-            else:
-                poss = PartOfSpeech.objects.all()
-
-            idiom_files = [self.write_idiom_excel(idiom, poss) for idiom in idioms]
-
-            if len(idiom_files) > 1:
-                archivename = f'lexicons_{datetime.now().strftime("%d.%m.%Y")}.zip'
-                with BytesIO() as b:
-                    with zipfile.ZipFile(b, 'w', zipfile.ZIP_DEFLATED) as zipObj:
-                        for idiom_file in idiom_files:
-                            zipObj.writestr(idiom_file['filename'], idiom_file['data'])
-                    response = HttpResponse(
-                        b.getvalue(),
-                        content_type="application/zip",
-                    )
-                    response['Content-Disposition'] = f'attachment; filename={archivename}'
-            else:
-                response = HttpResponse(
-                    idiom_files[0]['data'],
-                    content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
-                )
-                response['Content-Disposition'] = f'attachment; filename={idiom_files[0]["filename"]}'
-            return response
-        else:
+        if not form.is_valid():
             return self.form_invalid(form)
 
-    def write_idiom_excel(self, idiom, poss):
+        idiom = form.cleaned_data.get('idiom')
+        pos = form.cleaned_data.get('pos')
+        idioms = [idiom] if idiom else list(Idiom.objects.all())
+        buckets = (pos,) if pos else ('n', 'v', 'other')
+
+        if not idioms:
+            messages.error(request, 'Языки/диалекты не найдены')
+            return redirect('admin:export_dict')
+
+        idiom_files = [self.write_idiom_excel(idiom, buckets) for idiom in idioms]
+
+        if len(idiom_files) > 1:
+            archivename = f'lexicons_{datetime.now().strftime("%d.%m.%Y")}.zip'
+            with BytesIO() as b:
+                with zipfile.ZipFile(b, 'w', zipfile.ZIP_DEFLATED) as zipObj:
+                    for idiom_file in idiom_files:
+                        zipObj.writestr(idiom_file['filename'], idiom_file['data'])
+                response = HttpResponse(
+                    b.getvalue(),
+                    content_type="application/zip",
+                )
+                response['Content-Disposition'] = f'attachment; filename={archivename}'
+        else:
+            response = HttpResponse(
+                idiom_files[0]['data'],
+                content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+            )
+            response['Content-Disposition'] = f'attachment; filename={idiom_files[0]["filename"]}'
+        return response
+
+    def write_idiom_excel(self, idiom, buckets):
         with BytesIO() as b:
             with pd.ExcelWriter(b) as writer:
-                for pos in poss:
-                    words_df = pd.DataFrame(self.get_lexicon_sheet(idiom, pos))
-                    if pos.pos == 'n':
-                        pos_name = 'nouns'
-                    elif pos.pos == 'v':
-                        pos_name = 'verbs'
-                    else:
-                        pos_name = 'other'
+                for bucket in buckets:
+                    words_df = pd.DataFrame(
+                        self.get_lexicon_sheet(idiom, bucket),
+                        columns=export_columns[bucket],
+                    )
                     words_df.to_excel(
                         writer,
-                        sheet_name=f'{idiom.idiom}_{pos_name}',
+                        sheet_name=f'{idiom.idiom}_{export_sheet_names[bucket]}',
                         index=False,
                     )
             filename = f'{idiom.idiom}_{datetime.now().strftime("%d.%m.%Y")}.xlsx'
@@ -161,15 +259,58 @@ class ExportDictionaryView(FormView):
                 'filename': filename,
             }
 
-    def get_lexicon_sheet(self, idiom, pos):
-        words = Word.objects.filter(idiom=idiom, pos=pos)
-        if pos.pos == 'v':
-            data = VerbSerializer(words, many=True).data
-        elif pos.pos == 'n':
-            data = NounSerializer(words, many=True).data
+    def get_lexicon_sheet(self, idiom, bucket):
+        words = Word.objects.filter(idiom=idiom)
+        if bucket == 'other':
+            words = words.filter(pos__isnull=False).exclude(pos__pos__in=('v', 'n'))
         else:
-            data = OtherSerializer(words, many=True).data
-        return data
+            words = words.filter(pos__pos=bucket)
+
+        grammems = export_grammems.get(bucket, ())
+        wordform_map = {}
+        if grammems:
+            word_forms = (
+                WordForm.objects
+                .filter(word__in=words, grammem__grammem__in=grammems)
+                .order_by('pk')
+                .values_list('word_id', 'grammem__grammem', 'wordform')
+            )
+            for word_id, grammem, word_form in word_forms:
+                wordform_map.setdefault((word_id, grammem.lower()), word_form)
+
+        morpheme_map = {}
+        morphemes = (
+            Morpheme.objects
+            .filter(word__in=words, order_id__in=(1, 2, 3, 4, 5))
+            .order_by('pk')
+            .values_list('word_id', 'order_id', 'morpheme',
+                         'morph_type__morph_type', 'morph_number__morph_number')
+        )
+        for word_id, order_id, morpheme, morph_type, morph_number in morphemes:
+            morpheme_map.setdefault(
+                (word_id, f'morpheme_{order_id}'),
+                ':'.join([morpheme, morph_type or '', morph_number or '']).strip(':'),
+            )
+
+        rows = []
+        word_values = words.values(
+            'id', 'entry_cyr', 'entry_lat', 'link_cyr', 'meaning_rus',
+            'meaning_eng', 'gloss', 'sound', 'comments',
+            *export_fk_lookups.values(),
+        )
+        for word in word_values:
+            row = {}
+            for column in export_columns[bucket]:
+                if column in grammems:
+                    row[column] = wordform_map.get((word['id'], column))
+                elif column.startswith('morpheme_'):
+                    row[column] = morpheme_map.get((word['id'], column))
+                elif column in export_fk_lookups:
+                    row[column] = word[export_fk_lookups[column]]
+                else:
+                    row[column] = word[column]
+            rows.append(row)
+        return rows
 
     def get_context_data(self, **kwargs):
         return {

@@ -1,3 +1,6 @@
+# были нужны для скачивания файлов из базы,
+# но больше нигда не используются
+
 from rest_framework import serializers
 
 from .models import (

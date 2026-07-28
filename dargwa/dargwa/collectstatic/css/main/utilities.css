@@ -1,0 +1,59 @@
+/*!
+ * DargwaDict — utility classes (margins, section padding, colors)
+ */
+
+/* Margins */
+.margin-30 {
+  margin-bottom: 30px !important;
+}
+.margin-50 {
+  margin-bottom: 50px !important;
+}
+
+/* Вертикальные отступы секций */
+.pad-xl {
+  padding: 200px 0;
+}
+.pad-sm {
+  padding: 80px 0;
+}
+
+/* Цвета */
+.black {
+  color: #231f20;
+}
+
+/* Цветные горизонтальные линии (hr.line.purple / hr.line.blue) */
+hr.line {
+  width: 100%;
+  border: 2px solid;
+}
+
+.purple {
+  border-color: #6d3f96;
+  color: #6d3f96;
+}
+
+.blue {
+  border-color: #70cbce;
+  color: #70cbce;
+}
+
+/* ---------------- Мобильная адаптация ---------------- */
+@media (max-width: 768px) {
+  .pad-xl {
+    padding: 100px 0;
+  }
+  .pad-sm {
+    padding: 50px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .pad-xl {
+    padding: 60px 0;
+  }
+  .pad-sm {
+    padding: 30px 0;
+  }
+}

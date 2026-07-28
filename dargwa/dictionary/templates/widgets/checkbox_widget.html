@@ -12,8 +12,7 @@
                 {% endfor %}
             {% endfor %}
         </div>
-        <span class="tags-placeholder" id="{{ widget.name }}_placeholder"
-              style="{% if widget.selected_values %}display: none;{% endif %}color: #999; font-size: 14px;">
+        <span class="tags-placeholder" id="{{ widget.name }}_placeholder">
             {{ widget.placeholder_text }}
         </span>
     </div>
@@ -51,7 +50,7 @@
         </div>
     </div>
 
-    <select multiple name="{{ widget.name }}" style="display: none;">
+    <select multiple name="{{ widget.name }}" class="tags-native-select">
         {% for group in widget.optgroups %}
             {% for choice in group.1 %}
                 <option value="{{ choice.value }}" {% if choice.value in widget.value %}selected{% endif %}>

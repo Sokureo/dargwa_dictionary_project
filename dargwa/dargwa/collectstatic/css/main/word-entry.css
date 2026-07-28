@@ -1,0 +1,142 @@
+/*!
+ * DargwaDict — dictionary word entry page
+ */
+
+.word_page_text {
+  color: black;
+}
+
+.english-entry {
+  color: var(--keyColor);
+  font-weight: 700;
+}
+
+/* Заголовок карточки слова: изображение + название идиома в одну строку */
+.word-header-inline {
+  display: inline;
+}
+
+.word-thumbnail {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.word-idiom-label {
+  text-align: left;
+  margin-left: 16px;
+  font-size: 30px;
+  display: inline;
+}
+
+.word-pos-tag {
+  color: red;
+  margin-left: 25px;
+}
+
+.word-syntax-tag {
+  margin-left: 25px;
+}
+
+.morph_table {
+  width: 100%;
+}
+
+.morph_table tr {
+  width: 100%;
+  vertical-align: top;
+  line-height: 30px;
+}
+
+.morph_name_cell {
+  width: 45%;
+}
+
+.morph_cell {
+  width: 55%;
+  padding-bottom: 17px;
+}
+
+.word_info_table {
+  width: 100%;
+}
+
+.word_info_table tr {
+  width: 100%;
+  vertical-align: top;
+  line-height: 20px;
+}
+
+.word_info_name_cell {
+  width: 45%;
+}
+
+.word_info_cell {
+  width: 55%;
+  padding-bottom: 0;
+}
+
+/* Кнопка проигрывания звука */
+.play-sound {
+  font-size: 22px;
+  cursor: pointer;
+  color: #4dadb0;
+  margin-left: 15px;
+  vertical-align: middle;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.play-sound:hover {
+  transform: scale(1.1);
+  color: #2e6769 !important;
+}
+
+.play-sound:active {
+  transform: scale(0.95);
+}
+
+/* ---------------- Мобильная адаптация ---------------- */
+@media (max-width: 768px) {
+  .morph_table tr,
+  .word_info_table tr {
+    line-height: 22px;
+  }
+
+  .morph_name_cell,
+  .word_info_name_cell {
+    width: 40%;
+  }
+
+  .morph_cell,
+  .word_info_cell {
+    width: 60%;
+  }
+}
+
+@media (max-width: 480px) {
+  /* На узких экранах таблица "название параметра — значение"
+     превращается в вертикальный список: ячейки идут одна под другой */
+  .morph_table,
+  .morph_table tr,
+  .morph_name_cell,
+  .morph_cell,
+  .word_info_table,
+  .word_info_table tr,
+  .word_info_name_cell,
+  .word_info_cell {
+    display: block;
+    width: 100%;
+  }
+
+  .morph_name_cell,
+  .word_info_name_cell {
+    padding-top: 10px;
+    font-weight: 700;
+  }
+
+  .morph_cell,
+  .word_info_cell {
+    padding-bottom: 12px;
+  }
+}

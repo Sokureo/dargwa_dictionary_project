@@ -19,19 +19,19 @@
                 {% if not result_list.count %}
                     <h3 class="black">{% trans 'К сожалению, по вашему запросу ничего не найдено.' %}</h3><br>
                 {% else %}
-                    <div class="export-buttons" style="margin-bottom: 20px; text-align: right;">
-                        <button type="button" class="btn btn-sm export-btn" data-format="xlsx" style="background-color: #4dadb0; color: white; margin-right: 10px;">
+                    <div class="export-buttons">
+                        <button type="button" class="btn btn-sm export-btn export-btn-primary" data-format="xlsx">
                             {% trans 'Скачать Excel' %}
                         </button>
-                        <button type="button" class="btn btn-sm export-btn" data-format="csv" style="background-color: #6c757d; color: white;">
+                        <button type="button" class="btn btn-sm export-btn export-btn-secondary" data-format="csv">
                             {% trans 'Скачать CSV' %}
                         </button>
                     </div>
                     <div class="table">
-                        <table class="table">
+                        <table class="table results-table">
                             <thead>
                             <tr>
-                                <th colspan="2" style="text-align: center;" scope="col" class="col-sm-3">{% trans 'Слово' %}</th>
+                                <th colspan="2" scope="col" class="col-sm-3 text-center">{% trans 'Слово' %}</th>
                                 <th scope="col" class="col-sm-3">{% trans 'Значение' %}</th>
                                 <th scope="col" class="col-sm-2">{% trans 'Часть речи' %}</th>
                                 <th scope="col" class="col-sm-2">{% trans 'Язык/диалект' %}</th>
@@ -40,8 +40,8 @@
                             <tbody>
                             {% for word in result_list %}
                                 <tr>
-                                    <td class="col-sm-3"><a style="color:#3d8a8c; font-weight: bolder;" href="{% url 'dictionary:word_page' word.id %}">{{ word.entry_cyr|default:"" }}</a></td>
-                                    <td class="col-sm-3"><a style="color:#3d8a8c; font-weight: bolder;" href="{% url 'dictionary:word_page' word.id %}">{{ word.entry_lat|default:"" }}</a></td>
+                                    <td class="col-sm-3"><a href="{% url 'dictionary:word_page' word.id %}">{{ word.entry_cyr|default:"" }}</a></td>
+                                    <td class="col-sm-3"><a href="{% url 'dictionary:word_page' word.id %}">{{ word.entry_lat|default:"" }}</a></td>
                                     <td class="col-sm-3">{% if LANGUAGE_CODE == 'en' %}{{ word.meaning_eng|default:"" }}{% else %}{{ word.meaning_rus|default:"" }}{% endif %}</td>
                                     <td class="col-sm-2">{% if word.pos %}{% trans word.pos.pos %}{% endif %}</td>
                                     <td class="col-sm-2">{% if LANGUAGE_CODE == 'en' %}{{ word.idiom|default:"" }}{% else %}{{ word.idiom.rus|default:"" }}{% endif %}</td>

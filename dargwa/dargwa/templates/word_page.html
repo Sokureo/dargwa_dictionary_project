@@ -10,20 +10,19 @@
         <div class="row">
             {% if word.sound_url %}
                 <i class="fa fa-volume-up play-sound"
-                   data-sound-url="{{ word.sound_url }}"
-                   style="font-size: 22px; cursor: pointer; color: #4dadb0; margin-left: 15px; vertical-align: middle;">
+                   data-sound-url="{{ word.sound_url }}">
                 </i>
             {% endif %}
-            <div style="display: inline;">
+            <div class="word-header-inline">
                     {% if word.img_url %}
         <img src="{{ word.img_url }}"
              alt="{{ word }}"
-             style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
+             class="word-thumbnail">
     {% endif %}
-                <p class="word_page_text" style="text-align: left; margin-left: 16px; font-size: 30px; display:inline;">{% if LANGUAGE_CODE == 'en' %}{{ word.idiom|default:"" }}{% else %}{{ word.idiom.rus|default:"" }}{% endif %}</p></div><br>
+                <p class="word_page_text word-idiom-label">{% if LANGUAGE_CODE == 'en' %}{{ word.idiom|default:"" }}{% else %}{{ word.idiom.rus|default:"" }}{% endif %}</p></div><br>
             <div class="col-sm-5 wow fadeIn" data-wow-delay="0.4s">
                 <hr class="line purple">
-                <p class="word_page_text"><b>{{ word }}</b><i style="color: red; margin-left: 25px;">{% if LANGUAGE_CODE == 'en' %}{{ word.pos.name_en|default:word.pos }}{% else %}{{ word.pos.name_ru|default:word.pos }}{% endif %}</i><i style="margin-left: 25px;">{% trans word.syntactic_class.syntactic_class|default:"" %}</i></p>
+                <p class="word_page_text"><b>{{ word }}</b><i class="word-pos-tag">{% if LANGUAGE_CODE == 'en' %}{{ word.pos.name_en|default:word.pos }}{% else %}{{ word.pos.name_ru|default:word.pos }}{% endif %}</i><i class="word-syntax-tag">{% trans word.syntactic_class.syntactic_class|default:"" %}</i></p>
                 <p class="word_page_text english-entry">{{ word.entry_lat|default:"" }}</p>
                 <br><br>
                 <p class="word_page_text">{% if LANGUAGE_CODE == 'en' %}{{ word.meaning_eng|default:"" }}{% else %}{{ word.meaning_rus|default:"" }}{% endif %}</p><br><br>
@@ -237,13 +236,13 @@
                 <hr class="line blue">
                 {% for morpheme in word.morphemes.all %}
 {#                    {% if not morpheme.morph_type.root %}#}
-                        <a href="{% url 'dictionary:search_morphemes' word.id morpheme.id %}" class="btn btn-primary btn-lg" style="padding: 12px 26px; font-size: 12px; background-color: #0c5460;">{% trans 'Другие слова, содержащие' %} {{ morpheme }}</a><br><br>
+                        <a href="{% url 'dictionary:search_morphemes' word.id morpheme.id %}" class="btn btn-primary btn-lg btn-word-link">{% trans 'Другие слова, содержащие' %} {{ morpheme }}</a><br><br>
 {#                    {% endif %}#}
                 {% endfor %}
-                <p><a href="{% url 'dictionary:search_synonyms' word.id %}" class="btn btn-primary btn-lg" style="padding: 12px 26px; font-size: 12px; background-color: #0c5460;">{% trans 'Синонимы' %}</a></p><br>
+                <p><a href="{% url 'dictionary:search_synonyms' word.id %}" class="btn btn-primary btn-lg btn-word-link">{% trans 'Синонимы' %}</a></p><br>
                 {% for root in word.roots.all %}
                     {% if root.morph_number %}
-                        <a href="{% url 'dictionary:search_cognates' word.id root.morph_number.id %}" class="btn btn-primary btn-lg" style="padding: 12px 26px; font-size: 12px; background-color: #0c5460;">{% trans 'Когнаты для корня' %} {{ root }}</a><br><br>
+                        <a href="{% url 'dictionary:search_cognates' word.id root.morph_number.id %}" class="btn btn-primary btn-lg btn-word-link">{% trans 'Когнаты для корня' %} {{ root }}</a><br><br>
                     {% endif %}
                 {% endfor %}
             </div>

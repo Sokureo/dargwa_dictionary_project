@@ -1,0 +1,24 @@
+/*!
+ * DargwaDict admin — dictionary import/export/delete pages
+ */
+
+.dict-nav-link {
+  margin-left: 40px;
+}
+
+.dict-nav-link-first {
+  margin-left: 400px;
+}
+
+.dict-delete-submit {
+  background-color: #bd362f;
+}
+
+/* Кнопки в блоке object-tools на странице списка слов */
+.object-tool-primary {
+  background-color: #417690;
+}
+
+.object-tool-danger {
+  background-color: #bd362f;
+}

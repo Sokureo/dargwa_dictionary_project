@@ -1,0 +1,33 @@
+/*!
+ * DargwaDict — error page
+ */
+
+.error-page {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 80px;
+}
+
+.error-message-block {
+  margin-bottom: 30px;
+}
+
+.error-subtext {
+  color: #666;
+  font-size: 18px;
+  margin-top: 20px;
+}
+
+/* ---------------- Мобильная адаптация ---------------- */
+@media (max-width: 480px) {
+  .error-page {
+    min-height: 60vh;
+    padding-top: 40px;
+  }
+
+  .error-subtext {
+    font-size: 15px;
+  }
+}

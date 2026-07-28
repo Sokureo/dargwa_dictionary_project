@@ -6,7 +6,7 @@
     <div class="container search-page-container">
         <div class="row">
             <div class="col-sm-8 col-sm-offset-2 text-center margin-30">
-                <h1 style="color: black;">{% trans 'Поиск по слову' %}</h1>
+                <h1 class="black">{% trans 'Поиск по слову' %}</h1>
             </div>
         </div>
         <div class="row">
@@ -35,11 +35,10 @@
                     </div>
                     <br>
                     <div class="form-group text-center">
-                        <button type="submit" class="btn btn-primary btn-lg" id="search-btn"
+                        <button type="submit" class="btn btn-primary btn-lg btn-cta" id="search-btn"
                                 data-original-text="{% trans 'Искать' %}"
                                 data-searching-text="{% trans 'Поиск...' %}"
-                                data-error-text="{% trans 'Ошибка при выполнении поиска' %}"
-                                style="padding: 23px 40px; font-size: 17px; font-weight: bolder; width: 200px;">
+                                data-error-text="{% trans 'Ошибка при выполнении поиска' %}">
                             {% trans 'Искать' %}
                         </button>
                     </div>
@@ -47,8 +46,8 @@
             </div>
         </div>
 
-        <div id="results-container" style="display: none;">
-            <div style="max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+        <div id="results-container" class="js-hidden">
+            <div class="results-wrapper">
                 <div id="results-content"></div>
             </div>
         </div>

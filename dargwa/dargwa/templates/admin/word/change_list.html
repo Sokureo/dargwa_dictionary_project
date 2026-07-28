@@ -1,17 +1,20 @@
 {% extends "admin/change_list.html" %}
+{% load static %}
+
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/admin_dict.css' %}">{% endblock %}
 
 {% block object-tools-items %}
     <li>
-      <a href="{% url 'admin:export_dict' %}" style="background-color: #417690;">Скачать</a>
+      <a href="{% url 'admin:export_dict' %}" class="object-tool-primary">Скачать</a>
     </li>
     <li>
-      <a href="{% url 'admin:import_dict' %}" style="background-color: #417690;">Загрузить</a>
+      <a href="{% url 'admin:import_dict' %}" class="object-tool-primary">Загрузить</a>
     </li>
     <li>
-      <a href="{% url 'admin:delete_dict' %}" style="background-color: #bd362f;">Удалить</a>
+      <a href="{% url 'admin:delete_dict' %}" class="object-tool-danger">Удалить</a>
     </li>
     <li>
-      <a href="{% url 'admin:update_links' %}" style="background-color: #417690;">Обновить ссылки</a>
+      <a href="{% url 'admin:update_links' %}" class="object-tool-primary">Обновить ссылки</a>
     </li>
     {{ block.super }}
 {% endblock %}

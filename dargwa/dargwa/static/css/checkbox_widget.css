@@ -29,6 +29,10 @@
     pointer-events: none;
 }
 
+.tags-native-select {
+    display: none;
+}
+
 .tags-list:has(.tag) ~ .tags-placeholder {
     display: none;
 }

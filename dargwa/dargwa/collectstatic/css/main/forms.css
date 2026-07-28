@@ -1,0 +1,36 @@
+/*!
+ * DargwaDict — form controls (search and contact forms)
+ */
+
+.form-control {
+  background-color: #ffffff;
+  background-image: none;
+  border-radius: 4px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.075) inset;
+  color: black;
+  font-size: 15px;
+  height: auto;
+  line-height: 1.42857;
+  padding: 6px 12px;
+  transition: border-color 0.15s ease-in-out 0s, box-shadow 0.15s ease-in-out 0s;
+  overflow: auto;
+  max-height: 145px;
+  min-height: 60px;
+  text-align: left;
+}
+
+.form-control::-moz-placeholder,
+.form-control::-webkit-placeholder,
+.form-control::-o-placeholder {
+  color: #d9d9d9;
+  font-size: 15px;
+  opacity: 1;
+}
+
+.form-group .centered-label {
+  font-family: 'Montserrat', sans-serif;
+  color: black;
+  display: block;
+  text-align: center;
+  margin-bottom: 10px;
+}

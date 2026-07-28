@@ -1,0 +1,10 @@
+<div class="media-upload-widget" data-kind="{{ widget.media_kind }}" data-upload-url="{{ widget.upload_url }}">
+    <input type="{{ widget.type }}" name="{{ widget.name }}"{% if widget.value != None %} value="{{ widget.value|stringformat:'s' }}"{% endif %}{% include "django/forms/widgets/attrs.html" %}>
+    <label class="media-upload-btn" title="{{ widget.upload_title }}">
+        <input type="file" class="media-upload-file" accept="{{ widget.accept }}" hidden>
+        <svg viewBox="2.5 2 19 19" fill="currentColor" aria-hidden="true">
+            <path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/>
+        </svg>
+    </label>
+    <span class="media-upload-status"></span>
+</div>

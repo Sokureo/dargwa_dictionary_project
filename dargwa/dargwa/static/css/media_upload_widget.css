@@ -1,0 +1,47 @@
+.media-upload-widget {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.media-upload-btn {
+    position: relative;
+    /* размер выставляется в JS точно по высоте текстового поля, это лишь запасной вариант */
+    width: 26px;
+    height: 26px;
+    box-sizing: border-box;
+    padding: 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: #f7f7f7;
+    color: #417690;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.media-upload-btn:hover {
+    background: #e8e8e8;
+    border-color: #999;
+}
+
+.media-upload-btn .media-upload-file {
+    display: none;
+}
+
+.media-upload-btn svg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    height: 90%;
+}
+
+.media-upload-status {
+    font-size: 11px;
+    color: #666;
+}
+
+.media-upload-status.media-upload-error {
+    color: #bd362f;
+}

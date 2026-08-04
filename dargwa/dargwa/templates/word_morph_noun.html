@@ -1,0 +1,54 @@
+{% load i18n %}
+<table class="morph_table">
+    {% if word.abs_pl_cyr %}
+        <tr>
+            <td class="morph_name_cell">
+                <p class="word_page_text">{% trans 'множ. ч.' %}</p>
+            </td>
+            <td class="morph_cell">
+                <p class="word_page_text">{{ word.abs_pl_cyr }}</p>
+                <p class="word_page_text english-entry">{{ word.abs_pl_lat }}</p>
+            </td>
+        </tr>
+    {% endif %}
+    {% if word.erg_sg_lat %}
+        <tr>
+            <td class="morph_name_cell">
+                <p class="word_page_text">{% trans 'эргатив' %}</p>
+            </td>
+            <td class="morph_cell">
+                <p class="word_page_text english-entry">{{ word.erg_sg_lat }}</p>
+            </td>
+        </tr>
+    {% endif %}
+    {% if word.gen_sg_lat %}
+        <tr>
+            <td class="morph_name_cell">
+                <p class="word_page_text">{% trans 'генитив' %}</p>
+            </td>
+            <td class="morph_cell">
+                <p class="word_page_text english-entry">{{ word.gen_sg_lat }}</p>
+            </td>
+        </tr>
+    {% endif %}
+    {% if word.dat_sg_lat %}
+        <tr>
+            <td class="morph_name_cell">
+                <p class="word_page_text">{% trans 'датив' %}</p>
+            </td>
+            <td class="morph_cell">
+                <p class="word_page_text english-entry">{{ word.dat_sg_lat }}</p>
+            </td>
+        </tr>
+    {% endif %}
+    {% if word.loc_sg_lat %}
+        <tr>
+            <td class="morph_name_cell">
+                <p class="word_page_text">{% trans 'локатив' %}</p>
+            </td>
+            <td class="morph_cell">
+                <p class="word_page_text english-entry">{{ word.loc_sg_lat }}</p>
+            </td>
+        </tr>
+    {% endif %}
+</table>

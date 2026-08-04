@@ -1,0 +1,97 @@
+{% load i18n %}
+<table class="morph_table">
+    {% if word.inf_ipfv_cyr %}
+        <tr>
+            <td class="morph_name_cell">
+                <p class="word_page_text">{% trans 'инфинитив несов. в.' %}</p>
+            </td>
+            <td class="morph_cell">
+                <p class="word_page_text">{{ word.inf_ipfv_cyr }}</p>
+                <p class="word_page_text english-entry">{{ word.inf_ipfv_lat }}</p>
+            </td>
+        </tr>
+    {% endif %}
+    {% if word.pret_pfv_cyr %}
+        <tr>
+            <td class="morph_name_cell">
+                <p class="word_page_text">{% trans 'претерит сов. в.' %}</p>
+            </td>
+            <td class="morph_cell">
+                <p class="word_page_text">{{ word.pret_pfv_cyr }}</p>
+                <p class="word_page_text english-entry">{{ word.pret_pfv_lat }}</p>
+            </td>
+        </tr>
+    {% endif %}
+    {% if word.pret_ipfv_cyr %}
+        <tr>
+            <td class="morph_name_cell">
+                <p class="word_page_text">{% trans 'претерит несов. в.' %}</p>
+            </td>
+            <td class="morph_cell">
+                <p class="word_page_text">{{ word.pret_ipfv_cyr }}</p>
+                <p class="word_page_text english-entry">{{ word.pret_ipfv_lat }}</p>
+            </td>
+        </tr>
+    {% endif %}
+    {% if word.cvb_ipfv_cyr %}
+        <tr>
+            <td class="morph_name_cell">
+                <p class="word_page_text">{% trans 'деепричастие несов. в.' %}</p>
+            </td>
+            <td class="morph_cell">
+                <p class="word_page_text">{{ word.cvb_ipfv_cyr }}</p>
+                <p class="word_page_text english-entry">{{ word.cvb_ipfv_lat }}</p>
+            </td>
+        </tr>
+    {% endif %}
+    {% if word.imp_pfv %}
+        <tr>
+            <td class="morph_name_cell">
+                <p class="word_page_text">{% trans 'императив сов. в.' %}</p>
+            </td>
+            <td class="morph_cell">
+                <p class="word_page_text">{{ word.imp_pfv }}</p>
+            </td>
+        </tr>
+    {% endif %}
+    {% if word.imp_ipfv %}
+        <tr>
+            <td class="morph_name_cell">
+                <p class="word_page_text">{% trans 'императив несов. в.' %}</p>
+            </td>
+            <td class="morph_cell">
+                <p class="word_page_text">{{ word.imp_ipfv }}</p>
+            </td>
+        </tr>
+    {% endif %}
+    {% if word.stem_pfv %}
+        <tr>
+            <td class="morph_name_cell">
+                <p class="word_page_text">{% trans 'основа сов. в.' %}</p>
+            </td>
+            <td class="morph_cell">
+                <p class="word_page_text english-entry">{{ word.stem_pfv }}</p>
+            </td>
+        </tr>
+    {% endif %}
+    {% if word.stem_ipfv %}
+        <tr>
+            <td class="morph_name_cell">
+                <p class="word_page_text">{% trans 'основа несов. в.' %}</p>
+            </td>
+            <td class="morph_cell">
+                <p class="word_page_text english-entry">{{ word.stem_ipfv }}</p>
+            </td>
+        </tr>
+    {% endif %}
+    {% if word.proh %}
+        <tr>
+            <td class="morph_name_cell">
+                <p class="word_page_text">{% trans 'прохибитив' %}</p>
+            </td>
+            <td class="morph_cell">
+                <p class="word_page_text">{{ word.proh }}</p>
+            </td>
+        </tr>
+    {% endif %}
+</table>

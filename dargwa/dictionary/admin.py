@@ -149,6 +149,11 @@ class WordAdmin(admin.ModelAdmin):
 
         filename = self._fit_filename(uploaded_file.name, 'sound')
         target_path = f'sound/{idiom}/{pos}/{filename}'
+        if default_storage.exists(target_path):
+            return JsonResponse({
+                'filename': os.path.basename(target_path),
+                'message': 'Файл с таким названием уже существует.',
+            })
         saved_path = default_storage.save(target_path, uploaded_file)
         return JsonResponse({'filename': os.path.basename(saved_path)})
 
@@ -168,6 +173,11 @@ class WordAdmin(admin.ModelAdmin):
 
         filename = self._fit_filename(uploaded_file.name, 'img')
         target_path = f'image/{filename}'
+        if default_storage.exists(target_path):
+            return JsonResponse({
+                'filename': os.path.basename(target_path),
+                'message': 'Файл с таким названием уже существует.',
+            })
         saved_path = default_storage.save(target_path, uploaded_file)
         return JsonResponse({'filename': os.path.basename(saved_path)})
 

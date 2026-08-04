@@ -73,7 +73,7 @@ function initMediaUploadWidget(widget) {
             })
             .then(function (data) {
                 textInput.value = data.filename;
-                setStatus(status, 'Готово: ' + data.filename, false);
+                setStatus(status, data.message || ('Готово: ' + data.filename), false);
             })
             .catch(function (err) {
                 setStatus(status, err.message, true);

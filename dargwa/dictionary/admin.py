@@ -1,6 +1,8 @@
+import json
 import os
 
 from django import forms
+from django.conf import settings
 from django.conf.urls import url
 from django.contrib import admin, messages
 from django.core.files.storage import default_storage
@@ -41,12 +43,11 @@ from .widgets import MediaFileUploadWidget
 
 admin.site.site_header = 'Лексикографическая база даргинских идиомов'
 
-SOUND_EXTENSIONS = {
-    '.mp3', '.wav', '.ogg', '.oga', '.m4a', '.aac', '.flac', '.wma', '.opus', '.weba',
-}
-IMAGE_EXTENSIONS = {
-    '.jpg', '.jpeg', '.png', '.gif', '.bmp', '.webp', '.svg', '.tif', '.tiff', '.ico',
-}
+with open(settings.BASE_DIR / 'config.json', encoding='utf-8') as _config_file:
+    _CONFIG = json.load(_config_file)
+
+SOUND_EXTENSIONS = set(_CONFIG['SOUND_EXTENSIONS'])
+IMAGE_EXTENSIONS = set(_CONFIG['IMAGE_EXTENSIONS'])
 
 
 @admin.register(Link)

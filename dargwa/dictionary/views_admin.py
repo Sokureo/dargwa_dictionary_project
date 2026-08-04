@@ -1,8 +1,10 @@
 from datetime import datetime
 from io import BytesIO
+import json
 import pandas as pd
 import zipfile
 
+from django.conf import settings
 from django.contrib import admin, messages
 from django.db import transaction
 from django.http import HttpResponse
@@ -32,138 +34,20 @@ from .models import (
 from .scripts import make_gender_words
 
 
-wordforms = {
-    'v': (
-        'INFINITIVE_IPFV_CYR',
-        'INFINITIVE_IPFV_LAT',
-        'PRET_PFV_CYR',
-        'PRET_IPFV_CYR',
-        'CVB_IPFV_CYR',
-        'CVB_IPFV_LAT',
-        'PRET_PFV_LAT',
-        'PRET_IPFV_LAT',
-        'IMP_PFV',
-        'IMP_IPFV',
-        'PROH',
-        'STEM_PFV',
-        'STEM_IPFV',
-    ),
-    'n': (
-        'ABS_PL_CYR',
-        'ABS_PL_LAT',
-        'ERG_SG_LAT',
-        'GEN_SG_LAT',
-        'DAT_SG_LAT',
-        'LOC_SG_LAT',
-    ),
-}
+with open(settings.BASE_DIR / 'config.json', encoding='utf-8') as _config_file:
+    _CONFIG = json.load(_config_file)
+
+wordforms = {pos: tuple(forms) for pos, forms in _CONFIG['wordforms'].items()}
 
 export_grammems = {pos: tuple(g.lower() for g in forms) for pos, forms in wordforms.items()}
 
-export_sheet_names = {'n': 'nouns', 'v': 'verbs', 'other': 'other'}
+export_sheet_names = _CONFIG['export_sheet_names']
 
 # колонки экспорта в том порядке, в котором они идут в файле
-export_columns = {
-    'v': (
-        'entry_cyr',
-        'entry_lat',
-        'link_cyr',
-        'infinitive_ipfv_cyr',
-        'infinitive_ipfv_lat',
-        'pret_pfv_cyr',
-        'pret_ipfv_cyr',
-        'pret_pfv_lat',
-        'pret_ipfv_lat',
-        'cvb_ipfv_cyr',
-        'cvb_ipfv_lat',
-        'imp_pfv',
-        'imp_ipfv',
-        'proh',
-        'stem_pfv',
-        'stem_ipfv',
-        'meaning_rus',
-        'meaning_eng',
-        'gloss',
-        'polysemy',
-        'structure',
-        'morpheme_1',
-        'morpheme_2',
-        'morpheme_3',
-        'morpheme_4',
-        'morpheme_5',
-        'origin',
-        'word_class',
-        'syntactic_class',
-        'case_frame',
-        'irregularities',
-        'source',
-        'sound',
-        'comments',
-    ),
-    'n': (
-        'entry_cyr',
-        'entry_lat',
-        'link_cyr',
-        'abs_pl_cyr',
-        'abs_pl_lat',
-        'erg_sg_lat',
-        'gen_sg_lat',
-        'dat_sg_lat',
-        'loc_sg_lat',
-        'meaning_rus',
-        'meaning_eng',
-        'gloss',
-        'polysemy',
-        'structure',
-        'morpheme_1',
-        'morpheme_2',
-        'morpheme_3',
-        'morpheme_4',
-        'morpheme_5',
-        'origin',
-        'word_class',
-        'gender',
-        'irregularities',
-        'source',
-        'sound',
-        'comments',
-    ),
-    'other': (
-        'entry_cyr',
-        'entry_lat',
-        'link_cyr',
-        'meaning_rus',
-        'meaning_eng',
-        'gloss',
-        'polysemy',
-        'structure',
-        'morpheme_1',
-        'morpheme_2',
-        'morpheme_3',
-        'morpheme_4',
-        'morpheme_5',
-        'origin',
-        'word_class',
-        'case_frame',
-        'irregularities',
-        'source',
-        'sound',
-        'comments',
-    ),
-}
+export_columns = {pos: tuple(cols) for pos, cols in _CONFIG['export_columns'].items()}
 
 # колонки-справочники: имя колонки -> lookup для values()
-export_fk_lookups = {
-    'polysemy': 'polysemy__polysemy',
-    'structure': 'structure__structure',
-    'origin': 'origin__origin',
-    'word_class': 'pos__pos',
-    'syntactic_class': 'syntactic_class__syntactic_class',
-    'gender': 'gender__gender',
-    'irregularities': 'irregularities__irregularity',
-    'case_frame': 'case_frame__case_frame',
-    'source': 'source__source',
-}
+export_fk_lookups = _CONFIG['export_fk_lookups']
 
 
 class DeleteDictionaryView(FormView):

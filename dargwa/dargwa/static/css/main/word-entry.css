@@ -22,13 +22,10 @@
   align-items: center;
 }
 
-/* Отступ снизу для блоков карточки слова, которые раньше разделялись <br> */
 .word-section {
   margin-bottom: 24px;
 }
 
-/* Кнопки-ссылки (морфемы/синонимы/когнаты): раньше стояли друг под другом
-   через <br><br>, теперь колонка flex с равным отступом */
 .word-link-group {
   display: flex;
   flex-direction: column;

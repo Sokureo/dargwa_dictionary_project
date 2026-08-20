@@ -4,11 +4,38 @@
 
 .word_page_text {
   color: black;
+  font-size: 20px;
+}
+
+.word_info_table p {
+  color: black;
+  font-size: 20px;
 }
 
 .english-entry {
   color: var(--keyColor);
   font-weight: 700;
+}
+
+.word-title-row {
+  display: flex;
+  align-items: center;
+}
+
+.word-section {
+  margin-bottom: 24px;
+}
+
+.word-link-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.word-source-block {
+  margin-top: 50px;
 }
 
 /* Заголовок карточки слова: изображение + название идиома в одну строку */
@@ -17,10 +44,8 @@
 }
 
 .word-thumbnail {
-  width: 60px;
-  height: 60px;
-  object-fit: cover;
-  border-radius: 8px;
+  max-width: 300px;
+  max-height: 300px;
 }
 
 .word-idiom-label {
@@ -28,15 +53,6 @@
   margin-left: 16px;
   font-size: 30px;
   display: inline;
-}
-
-.word-pos-tag {
-  color: red;
-  margin-left: 25px;
-}
-
-.word-syntax-tag {
-  margin-left: 25px;
 }
 
 .morph_table {
@@ -50,11 +66,11 @@
 }
 
 .morph_name_cell {
-  width: 45%;
+  width: 55%;
 }
 
 .morph_cell {
-  width: 55%;
+  width: 45%;
   padding-bottom: 17px;
 }
 
@@ -69,12 +85,20 @@
 }
 
 .word_info_name_cell {
-  width: 45%;
+  width: 55%;
 }
 
 .word_info_cell {
-  width: 55%;
+  width: 45%;
   padding-bottom: 0;
+}
+
+.word_info_name_cell--narrow {
+  width: 26.5%;
+}
+
+.word_info_cell--wide {
+  width: 73.5%;
 }
 
 /* Кнопка проигрывания звука */
@@ -82,7 +106,7 @@
   font-size: 22px;
   cursor: pointer;
   color: #4dadb0;
-  margin-left: 15px;
+  margin-left: 40px;
   vertical-align: middle;
   transition: transform 0.2s ease, color 0.2s ease;
 }
